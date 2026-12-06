@@ -84,3 +84,122 @@ nav button{padding-inline:2px}
 .medal-grid li small{display:block;margin-top:3px}
 .medal-grid .medal{width:30px;height:30px}
 .medal-next{display:inline-grid;vertical-align:middle;background:transparent;border:1px dashed #987750;width:30px;height:30px;margin-right:4px}
+
+/* Home and seasonal preview */
+nav[data-active=home]{--slot:0}nav[data-active=recipes]{--slot:1}nav[data-active=plan]{--slot:2}nav[data-active=freezer]{--slot:3}
+.home-stack{display:grid;gap:12px}.home-cover{width:100%;display:grid;gap:5px;text-align:left;border:1px solid var(--line);border-radius:20px;padding:15px;background:#fffefa;color:#34232a}.home-cover strong,.home-cover small{display:block}.home-cover small,.festival small{font-size:.84rem}.hall-cover{background:#fff1d6;border-color:#e7c583}.pet-cover{display:flex;align-items:center;gap:12px}.pet-cover .avatar{width:52px;height:52px;flex:none}
+.festival{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(70px,24vw,110px);align-items:center;gap:7px;overflow:hidden;padding:30px 14px 14px;background:#fff5e3;border:1px solid #dcb083;border-radius:20px;color:#3e2524}.festival-copy{display:grid;gap:5px;line-height:1.28;z-index:1}.festival-copy strong{font-size:1.15rem}.festival-copy b{margin-top:5px;color:#792943}.festival-lights{position:absolute;inset:0 10px auto;display:flex;justify-content:space-around;height:20px;border-top:2px solid #50624b;pointer-events:none}.festival-lights i{width:8px;height:12px;border-radius:50%;background:#df735d;box-shadow:0 0 8px #f59366}.festival-lights i:nth-child(3n){background:#6ea78b;box-shadow:0 0 8px #7fbd99}.festival-lights i:nth-child(3n + 2){background:#f4c56e;box-shadow:0 0 8px #ffd486}.festival-art{position:relative;display:grid;place-items:center;min-height:110px;overflow:hidden;border-radius:24px;background:#e3edf0;pointer-events:none}.festival-art .avatar{width:90%;height:auto;aspect-ratio:1}.festival-art i{position:absolute;top:-16px;left:calc(7% + var(--i)*16%);color:white;text-shadow:0 1px 3px #578098;font-size:12px;animation:snowfall 6s linear infinite;animation-delay:calc(var(--i)*-1.13s)}.festival-won .festival-lights i{animation:winter-glow 1s ease-out both}@keyframes snowfall{to{transform:translate(8px,138px)}}@keyframes winter-glow{50%{filter:brightness(1.23);box-shadow:0 0 15px #f2a64e}}
+.season-list{list-style:none;padding:0;display:grid;gap:8px}.season-list li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fffefa}.season-list li span{margin-left:auto}.season-options{max-height:42vh;overflow:auto}.season-options input{width:auto;min-height:auto;accent-color:#782b49}
+@media(prefers-reduced-motion:reduce){.festival-art i,.festival-won .festival-lights i{animation:none}.festival-art i{top:calc(8% + var(--i)*15%)}}
+
+/* Christmas cover and immersive event screen. */
+.festival-cover,.season-page{--pine-night:#0e3029;--pine-deep:#133c32;--snow:#fff8e8;--gold:#ffda8c;--winter-muted:#dcece3}
+.festival-cover,.season-hero{background:radial-gradient(ellipse at 79% 32%,#376e58 0,transparent 56%),linear-gradient(150deg,var(--pine-deep),var(--pine-night));color:var(--snow);border-color:#987a51;isolation:isolate}
+.festival-cover{padding:34px 14px 19px;grid-template-columns:minmax(0,1fr) clamp(72px,24vw,110px)}
+.festival-cover .festival-copy strong{font-size:clamp(1.22rem,5vw,1.65rem);letter-spacing:-.02em}.festival-cover .festival-copy small{color:var(--winter-muted)}.festival-cover .festival-copy b{color:var(--gold)}
+.season-eyebrow{font-weight:750;font-size:.72rem!important;letter-spacing:.085em;text-transform:uppercase;color:var(--gold)!important}.season-clock{display:inline-block;width:fit-content;font-weight:750;font-size:.84rem;color:var(--gold);background:#102b24;border:1px solid #aa8a56;border-radius:99px;padding:4px 9px}
+.festival-cover .festival-art,.season-hero .festival-art{background:radial-gradient(circle at 50% 45%,#709884,#25493f 75%);border:1px solid #bbad78;border-radius:50%}.festival-cover .festival-art{z-index:1;min-height:0;aspect-ratio:1}.festival-cover .festival-art i{animation-name:cover-snow}@keyframes cover-snow{to{transform:translate(8px,132px)}}
+.season-firs{position:absolute;inset:auto 0 0;width:100%;height:38%;z-index:-1;pointer-events:none}.festival-cover .season-firs{opacity:.7}.festival-cover .festival-lights,.season-hero .festival-lights{border-color:#ab9567}.festival-cover .festival-lights i:nth-child(3n),.season-hero .festival-lights i:nth-child(3n){background:#a2d9bf}
+body.season-page{color:var(--snow);background:radial-gradient(ellipse at 50% 0%,#305e4e,transparent 55%),var(--pine-night);accent-color:var(--gold)}
+main[data-view=season]{padding-block:calc(12px + env(safe-area-inset-top)) calc(32px + env(safe-area-inset-bottom))}.season-layout{display:grid;gap:14px}.season-hero{position:relative;overflow:hidden;display:grid;justify-items:center;gap:7px;padding:33px 13px 20px;text-align:center;border:1px solid #9c8359;border-radius:24px}.season-hero h1{font-size:clamp(1.65rem,7vw,2.25rem);line-height:1.08;margin:0;letter-spacing:-.035em}.season-stars{color:var(--gold);font-size:1.2rem;letter-spacing:.18em}.season-stars i{font-style:normal}.season-back{position:absolute;z-index:2;top:25px;left:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--snow);background:#1d493c!important;border:1px solid #98845c;font-size:1.6rem}.season-date,.season-early{color:var(--winter-muted);font-size:.86rem}.season-hero .festival-art{width:clamp(100px,30vw,145px);min-height:0;aspect-ratio:1;margin-top:4px}.season-hero .festival-art i{animation-name:hero-snow}@keyframes hero-snow{to{transform:translate(10px,170px)}}
+.season-reward{display:grid;gap:2px;margin-top:3px}.season-reward span{font-size:.78rem;color:var(--winter-muted)}.season-reward strong{color:var(--gold)}
+.season-task{border:1px solid #a88e60;border-radius:22px;padding:15px;background:#164235}.season-task h2{margin:0 0 8px}.season-progress{display:flex;align-items:center;gap:10px;color:var(--gold)}.season-progress progress{flex:1;width:0;height:12px;appearance:none;background:#0e3029;border:none;border-radius:99px;overflow:hidden}.season-progress progress::-webkit-progress-bar{background:#0e3029}.season-progress progress::-webkit-progress-value{background:#f7cd7a;border-radius:99px}.season-progress progress::-moz-progress-bar{background:#f7cd7a;border-radius:99px}.season-steps{padding-inline-start:23px}.season-steps li{margin-block:7px}.season-steps li::marker{color:var(--gold);font-weight:750}.season-task .primary,.season-page dialog .primary{background:#ffda8c!important;color:#251d14!important;box-shadow:0 3px 0 #ac793b}.season-task .season-list li{background:#0f3229;border-color:#729385}.season-task .season-list .quiet{background:#244e41;color:var(--snow)}.dish-state{font-size:.84rem;color:var(--winter-muted)}.dish-done{color:var(--gold)}.season-page dialog{background:#164235;color:var(--snow);border:1px solid #aa8a56}.season-page dialog .season-options label{background:#10382d;color:var(--snow);border-color:#729385}.season-page dialog .season-options input{accent-color:var(--gold)}.season-page dialog .quiet{color:var(--snow)}
+@media(prefers-reduced-motion:reduce){.festival-cover .festival-art i,.season-hero .festival-art i{animation:none}}
+
+/* The seasonal landscape is a backdrop, not an outlined UI icon. */
+.season-firs{stroke:none}
+.festival-cover .season-firs{height:25%;opacity:.58}
+.season-hero .season-firs{height:28%;opacity:.68}
+.festival-cover .festival-copy small:not(.season-eyebrow),.season-date,.season-early,.season-reward span{color:#e9f2eb}
+
+/* Sparse snow stays below the text and never intercepts taps. */
+.season-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;container-type:size}
+.season-snow i{position:absolute;top:0;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff8e8;opacity:.27;animation:season-drift var(--duration) var(--delay) linear infinite}
+@keyframes season-drift{from{transform:translateY(-8px)}to{transform:translate(12px,calc(100cqh + 8px))}}
+.season-layout{isolation:isolate}
+.season-layout>.season-snow{position:fixed}
+.season-layout>.season-hero,.season-layout>.season-task{z-index:1}
+.season-layout>.season-hero{background:radial-gradient(ellipse at 79% 32%,#376e5880,transparent 56%),linear-gradient(150deg,#133c32aa,#0e302999)}
+.season-layout>.season-task{position:relative;background:#164235ba}
+.festival-cover .festival-lights,.season-hero .festival-lights{z-index:2}
+.festival-cover .festival-lights i,.season-hero .festival-lights i{animation:season-blink 4.2s ease-in-out infinite}
+.festival-lights i:nth-child(3n + 2){animation-delay:-1.4s}
+.festival-lights i:nth-child(3n){animation-delay:-2.8s}
+@keyframes season-blink{0%,100%{opacity:1}45%,60%{opacity:.34}}
+@media(prefers-reduced-motion:reduce){.season-snow i{animation:none;top:var(--y)}.festival-cover .festival-lights i,.season-hero .festival-lights i{animation:none}}
+
+.recipe-search{display:block;margin-bottom:12px}.recipe-search input{box-sizing:border-box;width:100%;border:1px solid #d9bfb5;border-radius:14px;padding:10px 13px;background:#fffdfa;color:var(--ink);font:inherit}.recipe-search input:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.recipe-search .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.profile-cover{background:#f8ebe7;border-color:#e3c9c5;overflow-wrap:anywhere}.profile-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.profile-top strong{font-size:1.15rem}.profile-top small{color:#684652}.profile-stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.87rem;color:#634652}.profile-stats b{color:#722943}
+
+/* Keep the home dashboard within the portrait screen without clipping cards. */
+body:has(main[data-view=home]){min-height:100dvh}
+main[data-view=home]{min-height:0;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main[data-view=home]>header{margin-bottom:8px}
+main[data-view=home] .home-stack{gap:8px}
+main[data-view=home] .home-cover{padding:9px 12px;gap:4px;line-height:1.2}
+main[data-view=home] .festival-cover{padding:22px 12px 10px}
+main[data-view=home] .festival-copy{gap:3px;line-height:1.18}
+main[data-view=home] .festival-copy b{margin-top:1px}
+main[data-view=home] .pet-cover .avatar{width:40px;height:40px}
+@media(max-height:590px){
+ main[data-view=home] .home-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ main[data-view=home] .profile-cover,main[data-view=home] .festival-cover{grid-column:1/-1}
+ main[data-view=home] .home-cover{padding-inline:9px;overflow-wrap:anywhere}
+ main[data-view=home] .pet-cover{gap:5px}
+ main[data-view=home] .pet-cover .avatar{width:27px;height:27px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ main[data-view=home]{max-width:740px}
+ main[data-view=home] .profile-cover,main[data-view=home] .festival-cover{grid-column:auto}
+ main[data-view=home] .festival-cover .festival-art{max-width:65px;justify-self:end}
+}
+@media(max-height:590px){
+ main[data-view=home] .home-cover{font-size:.86rem}
+ main[data-view=home] .home-cover small{font-size:.75rem}
+ main[data-view=home] .profile-top>span:first-child{min-width:0}
+ main[data-view=home] .profile-top strong{font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ main[data-view=home] .profile-stats{font-size:.75rem;column-gap:9px}
+ main[data-view=home] .festival-copy .season-eyebrow,main[data-view=home] .festival-copy>b,main[data-view=home] .hall-cover>small{display:none}
+ main[data-view=home] .festival-copy strong{font-size:1.12rem}
+ main[data-view=home] .festival-copy .season-clock{font-size:.75rem;padding:2px 6px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ main[data-view=home] .festival-cover{grid-column:auto;grid-row:span 2}
+ main[data-view=home] .home-stack{grid-auto-flow:dense;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+ main[data-view=home] .festival-cover{grid-column:2;grid-row:1/span 3}
+}
+@media(max-height:590px){
+ main[data-view=home] .home-cover{padding-block:6px}
+ main[data-view=home] .festival-cover{padding-block:19px 7px}
+ main[data-view=home] .home-stack{gap:5px}
+}
+
+/* Use spare vertical space on taller screens, keeping the compact fallback. */
+.home-medal-track,.pet-home-detail{display:none!important}
+@media(min-height:700px) and (orientation:portrait){
+ main[data-view=home]{display:flex;flex-direction:column;min-height:100dvh}
+ main[data-view=home]>header{flex:none;margin-bottom:12px}
+ main[data-view=home] .home-stack{flex:1;gap:12px}
+ main[data-view=home] .home-cover{align-content:center;gap:7px;padding-inline:16px}
+ main[data-view=home] .festival-cover{padding-block:25px 11px}
+ main[data-view=home] .profile-stats{margin-top:4px}
+ main[data-view=home] .pet-cover .avatar{width:52px;height:52px}
+ main[data-view=home] .pet-home-detail{display:block!important;margin-top:4px}
+ .home-medal-track{display:block!important;height:6px;border-radius:99px;background:#ead5aa;overflow:hidden}
+ .home-medal-track i{display:block;width:var(--medals);height:100%;background:#a76c31;border-radius:inherit}
+}
+
+/* The update guide uses the same character and speech bubble as the tutorial. */
+#game-guide.update-tour{z-index:10}
+#game-guide.update-tour-above{top:calc(12px + env(safe-area-inset-top));bottom:auto}
+#game-guide.update-tour .game-line{display:block}
+.update-tour-heading{display:block;font-size:.85rem;margin-bottom:3px;color:var(--wine)}
+.update-tour-back{pointer-events:auto;min-height:30px;font-size:.75rem;margin-top:3px}
+#app .update-target{outline:2px solid var(--wine);outline-offset:-2px}
+#app .festival-cover.update-target{outline-color:#edbf6b}
+#app.update-target-first .update-target{order:-1}
+@media(max-height:590px){
+ #game-guide.update-tour .game-line{font-size:14px;line-height:1.25}
+ #game-guide.update-tour .game-meta button{min-height:30px}
+}
