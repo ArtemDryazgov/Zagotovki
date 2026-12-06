@@ -28,3 +28,44 @@ dialog{bottom:var(--keyboard,0px);max-height:calc(var(--visible,100vh) - 14px);b
 .freezer .shelf-empty{min-height:64px}
 .freezer-note{margin:14px 4px 0;text-align:center;color:#37566b;font-size:.9rem}
 .freezer + .action{margin-top:12px}
+
+/* v4: calm settings, achievements, and non-blocking motion. */
+.setting-heading{font-size:.83rem;color:#624c55;margin:16px 0 4px;font-weight:650}
+.setting-group{border-block:1px solid var(--line)}
+.setting-row{display:flex;align-items:center;gap:10px;justify-content:space-between;width:100%;min-height:48px;padding:8px 4px;background:transparent;color:inherit;text-align:left;border:0;border-radius:0;box-shadow:none}
+.setting-row+.setting-row{border-top:1px solid var(--line)}
+.setting-row:active{background:#f9ebee}
+.setting-label{display:flex;align-items:center;gap:10px;min-width:0}
+.setting-row .pet-avatar,.setting-row svg{width:34px;height:34px;flex-shrink:0}
+.switch{width:42px;height:25px;border-radius:30px;background:#82717a;position:relative;flex-shrink:0}
+.switch:after{content:'';position:absolute;inset:3px auto 3px 3px;width:19px;border-radius:50%;background:white}
+[aria-checked=true] .switch{background:#782b49}
+[aria-checked=true] .switch:after{left:20px}
+.award-goal,.award-collection,.cook-ingredients{display:block;background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:11px 13px;margin:8px 0}
+.award-goal small,.award-goal strong,.award-collection li small{display:block}
+.award-goal strong{margin:4px 0}
+.award-goal div{display:flex;gap:6px 14px;justify-content:space-between;flex-wrap:wrap;font-size:.86rem}
+.award-goal progress{display:block;width:100%;height:8px;margin:8px 0 2px;accent-color:#782b49}
+.award-collection summary,.cook-ingredients summary{cursor:pointer;padding:6px 0}
+.award-collection ul{list-style:none;padding:0;margin:6px 0 0}
+.award-collection li{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line)}
+.medal{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:#f6dfa9;border:2px solid #d6a556}
+.measure{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.grow,.pile strong,.speech p,.game-line,h1,h2,button{word-break:normal;overflow-wrap:break-word}
+.cook-ingredients .row{margin-bottom:0}
+.swipe-arrow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:2px 12px;background:#782b49;color:white;border-radius:18px;font-size:22px;pointer-events:none}
+#pet-status{position:fixed;z-index:7;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),470px);border:1px solid var(--line);border-radius:17px;background:#fffefa;padding:9px 12px;box-shadow:0 4px 16px #32162722;pointer-events:none}
+#pet-status[hidden]{display:none}
+#modal[open]{animation:modal-in 180ms ease-out both}
+#modal[open]::backdrop{animation:shade-in 180ms ease-out both}
+#modal[open].closing{animation:sheet-out 140ms ease-in both}
+#modal[open].closing::backdrop{animation:shade-out 140ms ease-in both}
+@keyframes modal-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes sheet-out{to{opacity:0;translate:0 8px}}
+@keyframes shade-in{from{opacity:0}to{opacity:1}}
+@keyframes shade-out{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #modal[open]{animation:shade-in 80ms linear both}
+ #modal[open].closing{animation:shade-out 80ms linear both}
+ #modal[open]::backdrop,#modal[open].closing::backdrop{animation-duration:80ms}
+}
