@@ -69,3 +69,18 @@ dialog{bottom:var(--keyboard,0px);max-height:calc(var(--visible,100vh) - 14px);b
  #modal[open].closing{animation:shade-out 80ms linear both}
  #modal[open]::backdrop,#modal[open].closing::backdrop{animation-duration:80ms}
 }
+
+/* v5: four tabs and distinct earned / upcoming medals. */
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+nav:before{width:calc((100% - 10px)/4)}
+nav[data-active=achievements]{--slot:3}
+nav[data-active=achievements]:before{background:#f6dfa9}
+nav button{padding-inline:2px}
+.hall-earned{padding:14px;border:1px solid #e8c783;border-radius:20px;background:#fff2d8;margin-bottom:16px}
+.hall-earned h2,.hall-goals h2{margin:0 0 10px}
+.hall-earned h2 span{display:inline-block;margin-left:5px;font-size:.75em;color:#654b38;font-weight:500}
+.medal-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin:0}
+.medal-grid li{min-width:0;display:flex;align-items:flex-start;gap:5px;padding:8px 5px;border:1px solid #e9d1a4;border-radius:12px;background:#fffdf6;overflow-wrap:break-word;font-size:.86rem}
+.medal-grid li small{display:block;margin-top:3px}
+.medal-grid .medal{width:30px;height:30px}
+.medal-next{display:inline-grid;vertical-align:middle;background:transparent;border:1px dashed #987750;width:30px;height:30px;margin-right:4px}
