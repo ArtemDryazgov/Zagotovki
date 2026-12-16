@@ -29,7 +29,7 @@ function treeScreen() {
   const h=S.holiday, now=new Date(), phase=seasonPhase(now);
   if (phase==='upcoming') return `<div class="winter-event winter-preview">
     ${H('Ёлка на кухне','home')}
-    <div class="tree-cover winter-stage winter-preview-stage" aria-hidden="true">${treeAtmosphere()}</div>
+    <div class="tree-cover winter-stage winter-preview-stage" aria-hidden="true">${treeAtmosphere()}${petOk(prefs.pet)?winterScenePet('winter-stage-pet'):''}</div>
     <section class="winter-preview-info" aria-label="Начало события">
       <p class="winter-teaser">Доставай любимую кружку. Скоро пригодится.</p>
       <p class="winter-countdown-label">До начала</p>
@@ -187,5 +187,5 @@ function dailyStarter() {
 
 function winterScenePet(cls) {
   const key=winterPetKey();
-  return artImage(petArt(key,'base',currentPetSkin() || 'baker'),cls);
+  return artImage(petArt(key,'base','baker'),cls);
 }
